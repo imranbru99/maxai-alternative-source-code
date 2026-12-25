@@ -1,0 +1,3 @@
+{{define "page"}}{{template "apptop" .}}<div class="tools"><a href="/app/questions">All saved questions</a><div class="row">{{if .Write}}<a class="btn" href="/app/ask?question={{.Rec.id}}">Ask side by side</a><a class="btn ghost" href="/app/questions/{{.Rec.id}}/edit">Edit</a><form method="post" action="/app/questions/{{.Rec.id}}/delete"><button class="btn bad" data-confirm="Delete this question?">Delete</button></form>{{end}}</div></div>
+<article class="sheet">{{with .Rec.topic}}<p class="facts">{{.}}</p>{{end}}<div class="q pre">{{.Rec.question}}</div>{{with .Rec.frame}}<h3>Instruction for all models</h3><p class="pre">{{.}}</p>{{end}}{{with .Rec.look_for}}<h3>What a good answer has</h3><p class="pre">{{.}}</p>{{end}}</article>
+{{template "append" .}}{{end}}

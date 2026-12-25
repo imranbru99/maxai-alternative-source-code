@@ -1,0 +1,3 @@
+{{define "page"}}{{template "apptop" .}}<div class="tools"><a href="/app/kept">Library</a>{{if .Write}}<div class="row"><a class="btn ghost" href="/app/kept/{{.Rec.id}}/edit">Edit</a><form method="post" action="/app/kept/{{.Rec.id}}/delete"><button class="btn bad" data-confirm="Delete this answer from the library?">Delete</button></form></div>{{end}}</div>
+<article class="sheet"><p class="facts">{{with .Rec.model}}Written by {{.}}{{end}}{{with .Rec.topic}}, {{.}}{{end}}, kept {{ago .Rec.created_at}}</p><p class="reason">{{.Rec.reason}}</p><div class="text md">{{md .Rec.answer}}</div>{{with .Rec.question}}<h3>The question</h3><div class="q pre">{{.}}</div>{{end}}</article>
+{{template "append" .}}{{end}}
