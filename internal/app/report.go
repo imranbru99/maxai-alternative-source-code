@@ -11,7 +11,7 @@ import (
 
 // cell stops spreadsheet programs from running a text as a formula.
 func cell(s string) string {
-	if s != "" && strings.ContainsAny(s[:1], "=+-@\t\r") {
+	if formulaStart(s) {
 		return "'" + s
 	}
 	return s
@@ -166,4 +166,10 @@ func clock(ms int64) string {
 		return fmt.Sprintf("%d.%02d s", ms/1000, ms%1000/10)
 	}
 	return fmt.Sprintf("%d.%d s", ms/1000, ms%1000/100)
+}
+
+// formulaStart tells whether a spreadsheet could run the text as a formula, also after blanks or with full-width signs.
+func formulaStart(s string) bool {
+	t := strings.TrimLeft(s, " \t\r\n\u00a0\ufeff\u3000")
+	return t != "" && strings.ContainsRune("=+-@＝＋－＠", []rune(t)[0]) || s != "" && strings.ContainsRune("\t\r", rune(s[0]))
 }
